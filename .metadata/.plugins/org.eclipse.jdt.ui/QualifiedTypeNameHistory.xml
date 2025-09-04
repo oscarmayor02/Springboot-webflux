@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="org.springframework.boot.CommandLineRunner"/>
+    <fullyQualifiedTypeName name="reactor.core.publisher.Flux"/>
+    <fullyQualifiedTypeName name="com.sun.org.slf4j.internal.LoggerFactory"/>
+    <fullyQualifiedTypeName name="org.springframework.boot.autoconfigure.SpringBootApplication"/>
+    <fullyQualifiedTypeName name="org.slf4j.Logger"/>
+    <fullyQualifiedTypeName name="java.lang.RuntimeException"/>
+    <fullyQualifiedTypeName name="java.lang.Runnable"/>
+    <fullyQualifiedTypeName name="com.example.app.model.Comentarios"/>
+    <fullyQualifiedTypeName name="com.example.app.model.Usuario"/>
+    <fullyQualifiedTypeName name="com.example.app.model.UsuarioComentarios"/>
+    <fullyQualifiedTypeName name="org.thymeleaf.spring6.context.webflux.ReactiveDataDriverContextVariable"/>
+    <fullyQualifiedTypeName name="org.springframework.beans.factory.annotation.Autowired"/>
+    <fullyQualifiedTypeName name="com.webflux.app.models.dao.ProductoDao"/>
+    <fullyQualifiedTypeName name="org.springframework.data.mongodb.core.ReactiveMongoTemplate"/>
+    <fullyQualifiedTypeName name="java.lang.System.Logger"/>
+    <fullyQualifiedTypeName name="org.slf4j.LoggerFactory"/>
+    <fullyQualifiedTypeName name="com.webflux.app.service.ProductoService"/>
+    <fullyQualifiedTypeName name="com.webflux.app.repository.CategoriaDao"/>
+    <fullyQualifiedTypeName name="com.webflux.app.repository.ProductoDao"/>
+    <fullyQualifiedTypeName name="com.webflux.app.models.documents.Producto"/>
+    <fullyQualifiedTypeName name="com.webflux.app.models.documents.Categoria"/>
+</qualifiedTypeNameHistroy>

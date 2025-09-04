@@ -1,0 +1,72 @@
+package com.example.app;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import com.example.app.model.Usuario;
+
+import reactor.core.publisher.Flux;
+
+@SpringBootApplication
+public class SpringBootReactorApplication implements CommandLineRunner {
+
+	private static final Logger Log = LoggerFactory.getLogger(SpringBootApplication.class);
+
+	public static void main(String[] args) {
+		SpringApplication.run(SpringBootReactorApplication.class, args);
+	}
+
+	@Override
+	public void run(String... args) throws Exception {
+		// TODO Auto-generated method stub
+
+		Flux<Usuario> nombres = Flux.just("Oscar", "Andrea", "Martin Perez")
+				// map transforma el dato (String -> Usuario)
+				.map(nombre -> {
+					// Separamos por espacio
+					String[] partes = nombre.split(" ");
+					// siempre al menos el primer nombre
+					String nombreSolo = partes[0].toUpperCase();
+					// si existe apellido lo usamos, si no colocamos "N/A"
+					String apellido = partes.length > 1 ? partes[1].toUpperCase() : "N/A";
+
+					return new Usuario(nombreSolo, apellido);
+				})
+				// filter deja pasar solo si coincide
+				.filter(usuario -> usuario.getNombre().equals("MARTIN"))
+				// doOnNext se ejecuta por cada elemento emitido
+				.doOnNext(usuario -> {
+					if (usuario == null) {
+						throw new RuntimeException("Error los nombres no pueden ir vacíos");
+					}
+					{
+						System.out.println(usuario.getNombre());
+					}
+				})
+				// map nuevamente para transformar (ahora el nombre a minúsculas)
+				.map(usuario -> {
+					String nombre = usuario.getNombre().toLowerCase();
+					usuario.setNombre(nombre);
+					return usuario;
+				});
+
+		// System.out::println);
+		// elemento -> System.out.println(elemento));
+
+		// Log::info()
+		nombres.subscribe(
+				e -> Log.info(e.getNombre()), // onNext
+				error -> Log.error(error.getMessage()), // onError
+				new Runnable() { // onComplete
+					@Override
+					public void run() {
+						// TODO Auto-generated method stub
+						Log.info("Ha finalizado la ejecucción del observable");
+					}
+				});
+	}
+
+}
